@@ -1,11 +1,34 @@
 ---
-last_updated: 2026-11-18
+last_updated: 2026-12-01
 lynx_version: 4.0.1 (Maven) / 4.0.0 (CocoaPods)
 sparkling: 2.0.1 (latest) / 2.1.0-rc.36 (rc)
 bun: 1.4.0
 ---
 
 # Состояние проекта
+
+2026-12-01: общий code review четырёх пакетов и пробника. Исправлены границы
+TypedArray в Crypto, курсор новых подписчиков Lifecycle, пересечение IME с окном
+на Android в Edge-to-edge и потеря ведущего U+FEFF в Secure Store на iOS.
+Пробник ждёт завершения всех параллельных операций через поддерживаемый PrimJS
+`Promise.all` и сообщает итоговый PASS после очистки. Привязка всех четырёх
+архивов к consumer подтверждена на обеих платформах. Gradle проверяет
+разрешённые версии Sparkling 2.1.0-rc.36 / Lynx 3.9.0 для Debug и Release.
+
+Физический Pixel 9 / Android 17, Release probe `6ac54fe`: Secure Store 10/10
+с BOM и persistence после перезапуска, Crypto native smoke, Lifecycle A/B,
+повороты и клавиатура `0 → 367.62 → 0 dp` прошли. В одном записанном запуске
+первый различимый экран уже показывает корректный safe area.
+Подписанный iOS Release собран. Финальный JS-бандл переподписан с теми же
+entitlements. На iPhone установлена промежуточная сборка. Проверка последней
+сборки на устройстве ждёт освобождения iPhone другой QA-сессией.
+
+Обновлён `cross-spawn` до 7.1.0 в трёх пакетах. Отозванная advisory picomatch
+ушла из audit. Три release workflow всё ещё блокируют GHSA-qxr8-q827-836c
+(`glob`) и GHSA-c859-jr93-m5j4 (`minimatch`) в инструментах выпуска.
+Secure Store проходит audit. Открыты физический iOS first-frame/keyboard,
+расширенные проверки Secure Store, minimum OS и npm Trusted Publishing.
+Изменения закоммичены в рабочих ветках. Новый релиз не опубликован.
 
 2026-11-18, итог повторного simulator QA: probe `a11a4dd` использует публичный
 `SPKContainerView` и загружает шаблон после присоединения полноэкранного host к окну
