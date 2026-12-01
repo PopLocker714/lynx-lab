@@ -81,16 +81,25 @@ Sparkling и Lynx и изучаем готовые реализации, в то
    [Tamer Crypto](https://github.com/tamer4lynx/tamer4lynx/tree/main/packages/tamer-crypto) ·
    [Tamer Screen](https://github.com/tamer4lynx/tamer-screen) ·
    [Tamer Insets](https://github.com/tamer4lynx/tamer-insets).
-3. **Deep Links, OAuth и вход через Google и Apple.** Сначала проверить Android
-   App Links, iOS Universal Links и URL-схемы с холодным запуском и возвратом в
-   открытое приложение. Затем собрать OAuth-сценарий через системную сессию
-   браузера с PKCE и сохранением сессии в Secure Store. Адаптеры входа Google и
-   Apple входят в этот этап. Для Google использовать Credential Manager на
-   Android и Google Sign-In SDK на iOS. Для Apple использовать
-   AuthenticationServices на iOS и проверить официальный web-поток через
-   системный браузер на Android. Пробник должен пройти вход, отмену, возврат по
-   callback и восстановление сессии. Серверное подтверждение входа остаётся
-   ответственностью интеграции.
+3. **Deep Links, OAuth и вход через Google и Apple.** Разрабатываем четыре
+   самостоятельных пакета. Имена в плане рабочие.
+
+   - `@lynx-lab/deep-links` принимает входящие Android App Links, iOS Universal
+     Links и URL-схемы. Даёт начальный URL при холодном запуске и события для
+     открытого приложения. Используется также для навигации и возврата после оплаты.
+   - `@lynx-lab/browser-handoff` открывает системную браузерную сессию и возвращает
+     результат, включая callback или отмену. В первом сквозном OAuth-сценарии
+     приложение использует Crypto для PKCE и Secure Store для хранения токенов.
+     Серверное подтверждение входа остаётся ответственностью интеграции.
+   - `@lynx-lab/google-sign-in` подключает Google через Credential Manager на
+     Android и Google Sign-In SDK на iOS.
+   - `@lynx-lab/apple-sign-in` подключает AuthenticationServices на iOS.
+     Для Android планируем проверить официальный web-поток Apple через системный браузер.
+
+   Подключение Google и Apple независимо. Сначала проверяем входящие ссылки и
+   браузерную сессию, затем сквозной OAuth и адаптеры провайдеров. Пробник должен
+   пройти вход, отмену, возврат по callback и восстановление сессии.
+
    [Deep Links](docs/packages/lynx-deeplinks.md) ·
    [Browser Handoff](docs/packages/lynx-browser-handoff.md) ·
    [Tamer Linking](https://github.com/tamer4lynx/tamer-linking) ·
@@ -122,10 +131,10 @@ Sparkling и Lynx и изучаем готовые реализации, в то
 
 ### Распространение и вклад в Tamer
 
-После публикации готового пакета в npm можно предложить его в Awesome Lynx
-отдельным PR. Crypto подходит для первой заявки, если будет готов первым.
-К заявке приложить ссылки на npm и репозиторий, короткий пример и проверенный
-профиль Sparkling. [Правила Awesome Lynx](https://github.com/funcsio/awesome-lynx/blob/main/contributing.md) ·
+Первая заявка в Awesome Lynx — один PR с Crypto, App Lifecycle, Edge-to-edge
+и Secure Store. Подаём её, когда все четыре пакета первой группы опубликованы.
+У каждого пакета свой выпуск в npm. В заявку включаем ссылки на npm и
+репозиторий, короткие примеры и проверенные профили Sparkling. [Правила Awesome Lynx](https://github.com/funcsio/awesome-lynx/blob/main/contributing.md) ·
 [Пример заявки Tamer](https://github.com/funcsio/awesome-lynx/pull/5).
 
 После своей реализации и проверок предложить Tamer точечные issues или PR
