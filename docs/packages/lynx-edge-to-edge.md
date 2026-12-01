@@ -28,17 +28,32 @@ Safe area, инсеты и системные бары. Аналог `react-nati
 
 Репозиторий: `PopLocker714/lynx-edge-to-edge` (один репозиторий на пакет, как у crypto).
 
-## Вердикт: greenfield
+## Следующий этап: safe area и клавиатура в формах
 
-Ничего пригодного не существует.
+План от 2026-12-02. Проверить обёртку для экранов и форм поверх действующих
+`SafeAreaProvider`, `SafeAreaView` и `useKeyboardHeight`. Уточнить, достаточно ли
+`avoidKeyboard` в существующей обёртке или нужен отдельный компонент для форм.
 
-| Кандидат | Почему не годится |
-|---|---|
-| `@tamer4lynx/tamer-insets` | Приварен к своему CLI: `lynx.ext.json` плюс `activityPatches` переписывают пять хуков хостовой Activity. Пинится к Lynx 3.3.1. Кода включения edge-to-edge нет вовсе |
-| `@sigx/lynx-safe-area` | Hard dependency на `@sigx/reactivity`, возвращает `Computed`/`PrimitiveSignal`. Из ReactLynx не потребляется |
-| `SafeAreaView` из шаблона Sparkling | Читает `globalProps` **один раз без подписки**, хардкодит `left:0`/`right:0`, а на Android берёт `resources.getIdentifier("navigation_bar_height")`, то есть 48dp трёхкнопочной навигации там, где реальный инсет жестовой около 24dp. И дважды прибавляет нав-бар |
+- Зарегистрировать настоящие Lynx `<input>` и `<textarea>` в Sparkling-пробнике
+  и проверить на Android и iOS. Предыдущий iOS-тест с нативным полем подтверждает
+  доставку геометрии, поэтому для формы нужна отдельная проверка.
+- Проверить поле у нижнего края, многострочное поле, перевод фокуса и доступность
+  кнопки отправки в прокручиваемой форме. Проверить открытие и закрытие клавиатуры,
+  поворот, восстановление исходного layout и отсутствие двойного нижнего отступа.
+- Взять удобство `<Screen>`, `<SafeArea>` и `<AvoidKeyboard>` из Tamer как референс
+  API. Нативную интеграцию и геометрию проверять в нашем Sparkling-хосте.
 
-Ни в одном из трёх нет главного: **включения edge-to-edge**.
+[Tamer Screen](https://github.com/tamer4lynx/tamer-screen) ·
+[Tamer Insets](https://github.com/tamer4lynx/tamer-insets) ·
+[Lynx textarea](https://lynxjs.org/next/api/elements/built-in/textarea.html) ·
+[Общий приоритет](../../README.md#порядок-работ).
+
+### Почему у пакета свой нативный слой
+
+В первоначальном сравнении Tamer подключался через свой CLI и хуки Activity,
+`@sigx/lynx-safe-area` требовал собственный слой реактивности, а компонент
+из проверенного шаблона Sparkling читал `globalProps` без подписки. Для
+Sparkling был выбран самостоятельный модуль с обновлениями от владельца окна.
 
 ## Главный вывод: `env(safe-area-inset-*)` чинить нельзя
 

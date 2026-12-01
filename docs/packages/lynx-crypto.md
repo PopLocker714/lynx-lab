@@ -6,9 +6,8 @@ status: draft
 
 # lynx-crypto
 
-**Оценка: 3–4 дня.**
-
-`getRandomValues`, `randomUUID`, SHA-256, HMAC.
+Выпущенный API включает `getRandomValues` и `randomUUID`.
+Актуальный объём расширения указан в разделе [Следующая версия](#следующая-версия).
 
 ## Почему нужен
 
@@ -47,14 +46,29 @@ noble-curves, tweetnacl, libsignal отказываются работать б�
 
 Нативные API: `java.security.SecureRandom` и `SecRandomCopyBytes`.
 
-## Открытый вопрос
+## Следующая версия
 
-Может ли библиотека установить глобал `crypto`, или это обязан делать сам автор
-приложения. Глобалы Lynx ставятся в `lynx-core` (`index.card.ts`), где уже стоят
-`Headers`, `AbortController`, `AbortSignal`, `URL`, `URLSearchParams`.
+План от 2026-12-02. Добавить подмножество Web Crypto на существующем
+Android/iOS-мосте. Сохранить контракты RNG, UUID и явной установки глобала.
 
-Рекомендация к обсуждению: **`crypto.subtle` не делать**. Отдать `getRandomValues`,
-а дальше пусть noble-curves работает на чистом JS.
+- `crypto.subtle.digest('SHA-256', data)` возвращает `Promise<ArrayBuffer>`.
+  Первый сценарий — формирование PKCE challenge для авторизации.
+- HMAC-SHA-256 поддерживает импорт raw ключа с `keyUsages`, `sign` и `verify`.
+  Проверить соответствие алгоритма и разрешённых операций ключа, корректность
+  проверки изменённого сообщения и подписи. Использовать платформенные примитивы
+  и сравнение MAC с постоянным временем относительно содержимого.
+- Сверить стандартные векторы SHA-256 и HMAC на Android и iOS и проверить срезы
+  `BufferSource` с ненулевым смещением. До реализации проверить доступность
+  выбранных платформенных API на объявленных минимальных ОС. Тестировать архив
+  на проверяемом Sparkling-хосте.
+
+Референс — [Tamer Crypto](https://github.com/tamer4lynx/tamer4lynx/blob/main/packages/tamer-crypto/README.md).
+Его [podspec](https://github.com/tamer4lynx/tamer4lynx/blob/main/packages/tamer-crypto/ios/tamercrypto/tamercrypto.podspec)
+объявляет iOS 14. Выбор реализации для нашего минимума остаётся частью проектирования.
+Следующие алгоритмы рассматриваем по сценариям потребителей.
+[Web Crypto](https://www.w3.org/TR/webcrypto/) ·
+[PKCE](https://www.rfc-editor.org/rfc/rfc7636.html#section-4.2) ·
+[Общий приоритет](../../README.md#порядок-работ).
 
 ---
 

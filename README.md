@@ -8,23 +8,26 @@
 
 ## Зачем
 
-Экосистема Lynx почти пустая: GitHub code search по `lynx.lib.json` находит **8 репозиториев
-во всём мире**, три из них шаблоны ByteDance. Значит почти всё, что нужно реальному
-приложению, придётся написать самому. Этот репозиторий держит план и результаты разведки,
-чтобы каждый заход начинался не с нуля.
+Lynx Lab развивает нативные библиотеки для прикладных сценариев на Android и iOS.
+Первый проверяемый хост — Sparkling. Перед разработкой сверяем возможности
+Sparkling и Lynx и изучаем готовые реализации, в том числе
+[Tamer4Lynx](https://github.com/tamer4lynx/tamer4lynx). Для каждого заимствования
+проверяем лицензию конкретных файлов и сохраняем авторство и уведомления.
+Подключение и поведение подтверждаем на целевом хосте.
 
-**Трекинг работы:** [issues](https://github.com/PopLocker714/lynx-lab/issues) — по одному
-на пакет, с чек-листом дефектов внутри. Спека это «что мы знаем», issue это «что делаем».
+[Дорожная карта](#порядок-работ) задаёт приоритеты, [STATE.md](STATE.md) хранит
+результаты проверок, [GitHub issues](https://github.com/PopLocker714/lynx-lab/issues)
+отслеживают отдельные задачи.
 
 ## Статус пакетов
 
 | Пакет | Статус | Оценка | Дефектов открыто | Спека |
 |---|---|---|---|---|
-| `@lynx-lab/secure-store` | 🔨 код написан; без сборок и тестов | не оценено | — | [спека](docs/packages/lynx-secure-store.md) · [исследование](docs/secure-store-research.md) |
+| `@lynx-lab/secure-store` | 🔨 проверен на Sparkling, первый npm-релиз впереди | не оценено | — | [спека](docs/packages/lynx-secure-store.md) · [исследование](docs/secure-store-research.md) |
 | `lynx-permissions` | 📋 спека готова | 4.5–6 нед | 9 | [docs/packages/lynx-permissions.md](docs/packages/lynx-permissions.md) |
 | `lynx-notify` (локальные) | 📋 спека готова | 8–9 нед | 10 | [docs/packages/lynx-notify.md](docs/packages/lynx-notify.md) |
 | `lynx-notify` (провайдеры) | 📋 спека готова | +7 нед | — | там же |
-| `@lynx-lab/edge-to-edge` | 📋 спека готова | 9–10 дней | — | [docs/packages/lynx-edge-to-edge.md](docs/packages/lynx-edge-to-edge.md) |
+| `@lynx-lab/edge-to-edge` | 🔨 проверен на Sparkling, первый npm-релиз впереди | — | — | [docs/packages/lynx-edge-to-edge.md](docs/packages/lynx-edge-to-edge.md) |
 | `@lynx-lab/app-lifecycle` | ✅ **выпущен 1.0.0** | — | 0 | [npm](https://www.npmjs.com/package/@lynx-lab/app-lifecycle) · [репозиторий](https://github.com/PopLocker714/lynx-app-lifecycle) |
 | `lynx-browser-handoff` | 🗒 набросок | 1.5–2 нед | — | [docs/packages/lynx-browser-handoff.md](docs/packages/lynx-browser-handoff.md) |
 | `@lynx-lab/crypto` | ✅ **выпущен 1.0.3** | — | 0 | [npm](https://www.npmjs.com/package/@lynx-lab/crypto) · [репозиторий](https://github.com/PopLocker714/lynx-crypto) |
@@ -40,7 +43,7 @@
 Общий [стандарт пакетов](docs/package-standard.md),
 [политика поддержки версий](docs/compatibility-policy.md) и
 [конфиги стиля/strict TS](standards/README.md) задают pipeline разработки.
-Их внедрение в четыре пакета выполняется последовательно; текущий статус — в STATE.md.
+Текущий статус внедрения и выпуска — в [STATE.md](STATE.md).
 
 **0. [STATE.md](STATE.md) — где мы остановились, что доказано, что дальше.**
 Один файл, который возвращает в контекст после паузы. Читать первым, всегда.
@@ -56,22 +59,80 @@
 
 ## Порядок работ
 
-`@lynx-lab/secure-store` — обязательная часть авторизации: защищённое хранение
-токенов и восстановление сессии. Исследован и написан 2026-11-09; проверки отложены.
+Приоритет задаёт порядок разработки. Каждый пакет можно выпустить, как только
+он проходит собственные проверки и выпуск согласован.
 
-```
-lynx-permissions              нужен всем остальным пакетам
-        │
-        ├─► lynx-app-lifecycle        3 дня, разблокирует больше всего на единицу труда
-        │
-        ├─► lynx-notify (локальные)   самодостаточно, без провайдеров и токенов
-        │           │
-        │           └─► FCM + APNs ──► HMS + RuStore
-        │
-        └─► browser-handoff ─► deeplinks     ветка «магазин»
-                    │
-                    └─► crypto ─► websocket   ветка «мессенджер»
-```
+1. **Закрыть текущие релизы.** Довести Crypto, App Lifecycle, Edge-to-edge и
+   Secure Store через текущий pipeline. Для Crypto, App Lifecycle и Edge-to-edge
+   требуется устранить блокеры аудита. Для Secure Store остаются сценарии
+   блокировки и перезагрузки, переустановки и восстановления из бэкапа, позднего
+   callback после уничтожения `LynxView`. Проверить npm Trusted Publishing и
+   указать подтверждённые версии ОС и хоста для каждого выпуска.
+   [Текущая проверка](STATE.md) · [Политика поддержки](docs/compatibility-policy.md).
+2. **Расширить Crypto и довести формы.** В Crypto добавить
+   `crypto.subtle.digest()` с SHA-256 и HMAC-SHA-256 через `importKey` для raw
+   ключа, `sign` и `verify`. SHA-256 разблокирует PKCE. В Edge-to-edge проверить
+   настоящие ReactLynx `<input>` и `<textarea>` на Sparkling. Добавить удобный
+   компонент-обёртку для safe area и компенсации клавиатуры поверх существующего API.
+   Проверить, что активное поле видно в том числе в прокручиваемой форме и что
+   отступы восстанавливаются после скрытия клавиатуры.
+   [Спека Crypto](docs/packages/lynx-crypto.md) ·
+   [Спека Edge-to-edge](docs/packages/lynx-edge-to-edge.md) ·
+   [Tamer Crypto](https://github.com/tamer4lynx/tamer4lynx/tree/main/packages/tamer-crypto) ·
+   [Tamer Screen](https://github.com/tamer4lynx/tamer-screen) ·
+   [Tamer Insets](https://github.com/tamer4lynx/tamer-insets).
+3. **Deep Links, OAuth и вход через Google и Apple.** Сначала проверить Android
+   App Links, iOS Universal Links и URL-схемы с холодным запуском и возвратом в
+   открытое приложение. Затем собрать OAuth-сценарий через системную сессию
+   браузера с PKCE и сохранением сессии в Secure Store. Адаптеры входа Google и
+   Apple входят в этот этап. Для Google использовать Credential Manager на
+   Android и Google Sign-In SDK на iOS. Для Apple использовать
+   AuthenticationServices на iOS и проверить официальный web-поток через
+   системный браузер на Android. Пробник должен пройти вход, отмену, возврат по
+   callback и восстановление сессии. Серверное подтверждение входа остаётся
+   ответственностью интеграции.
+   [Deep Links](docs/packages/lynx-deeplinks.md) ·
+   [Browser Handoff](docs/packages/lynx-browser-handoff.md) ·
+   [Tamer Linking](https://github.com/tamer4lynx/tamer-linking) ·
+   [Tamer Auth](https://github.com/tamer4lynx/tamer-auth) ·
+   [Tamer Browser](https://github.com/tamer4lynx/tamer-display-browser) ·
+   [OAuth для нативных приложений](https://www.rfc-editor.org/rfc/rfc8252) ·
+   [Google на Android](https://developer.android.com/identity/sign-in/credential-manager-siwg) ·
+   [Google на iOS](https://developers.google.com/identity/sign-in/ios/start-integrating) ·
+   [Apple на iOS](https://developer.apple.com/documentation/authenticationservices/implementing-user-authentication-with-sign-in-with-apple) ·
+   [Apple на других платформах](https://developer.apple.com/documentation/signinwithapple/incorporating-sign-in-with-apple-into-other-platforms).
+4. **WebSocket и WebView.** Оба направления входят в план. Для WebSocket
+   проверить двусторонний обмен, включая бинарные сообщения, смену сети и
+   переподключение после возврата из фона. Для WebView проверить встраиваемый элемент,
+   обмен сообщениями и политику навигации. Сверить возможности Lynx, Sparkling и
+   Tamer, затем составить объём адаптации под сценарии, которые ещё не закрыты.
+   [Спека WebSocket](docs/packages/lynx-websocket.md) ·
+   [Спека WebView](docs/packages/lynx-webview-plus.md) ·
+   [Tamer Transports](https://github.com/tamer4lynx/tamer-transports) ·
+   [Tamer WebView](https://github.com/tamer4lynx/tamer-webview) ·
+   [Схемы Sparkling](https://tiktok.github.io/sparkling/guide/scheme.html).
+5. **Stack/Tabs.** Запланировать после базовых модулей. Проверить, можно ли
+   построить декларативный интерфейс вкладок и стеков поверх нативных переходов
+   Sparkling с сохранением состояния каждой вкладки и системным Back.
+   [Навигация Sparkling](https://tiktok.github.io/sparkling/guide/multi-page-navigation.html) ·
+   [Tamer Router](https://github.com/tamer4lynx/tamer-router).
+
+Разрешения, локальные и push-уведомления и OTA сохраняются в бэклоге.
+Разрешения поднимаются в очередь, когда их требует конкретная интеграция.
+
+### Распространение и вклад в Tamer
+
+После публикации готового пакета в npm можно предложить его в Awesome Lynx
+отдельным PR. Crypto подходит для первой заявки, если будет готов первым.
+К заявке приложить ссылки на npm и репозиторий, короткий пример и проверенный
+профиль Sparkling. [Правила Awesome Lynx](https://github.com/funcsio/awesome-lynx/blob/main/contributing.md) ·
+[Пример заявки Tamer](https://github.com/funcsio/awesome-lynx/pull/5).
+
+После своей реализации и проверок предложить Tamer точечные issues или PR
+для воспроизведённых проблем. Первые кандидаты — проверка типа массива в
+`getRandomValues` и явная ошибка Secure Store при записи без нативного моста.
+[Tamer Crypto](https://github.com/tamer4lynx/tamer4lynx/tree/main/packages/tamer-crypto) ·
+[Tamer Secure Store](https://github.com/tamer4lynx/tamer-secure-store).
 
 ## Свежесть
 

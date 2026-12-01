@@ -1,11 +1,17 @@
 ---
-last_updated: 2026-12-01
+last_updated: 2026-12-02
 lynx_version: 4.0.1 (Maven) / 4.0.0 (CocoaPods)
 sparkling: 2.0.1 (latest) / 2.1.0-rc.36 (rc)
 bun: 1.4.0
 ---
 
 # Состояние проекта
+
+Актуальный [порядок разработки и выпуска](README.md#порядок-работ) согласован
+2026-12-02. После текущих релизных проверок в приоритете SHA-256 и HMAC в Crypto,
+safe area и клавиатура для форм. Затем идут Deep Links, OAuth, вход через Google
+и Apple, WebSocket и WebView. Stack/Tabs запланирован позже. Готовые пакеты можно
+предлагать в Awesome Lynx по одному.
 
 2026-12-01: общий code review четырёх пакетов и пробника. Исправлены границы
 TypedArray в Crypto, курсор новых подписчиков Lifecycle, пересечение IME с окном
@@ -583,7 +589,7 @@ git -C upstream/sparkling grep -n 'updateGlobalProps' 2.1.0-rc.36 -- 'packages/s
       Решение сознательное, см. [docs/packages/back-and-calls.md](docs/packages/back-and-calls.md)
 - [ ] Проверить на устройстве, во что стоковый ReactLynx резолвит `<list>` по умолчанию
 
-## Следующий шаг
+## Следующий шаг по итогам проверок 2026-11-16
 
 Проверки на физических Pixel 9 и iPhone 11 разрешены и выполнены 2026-11-16;
 актуальные границы и evidence — в начале этого файла. Историческая iOS-сборка
