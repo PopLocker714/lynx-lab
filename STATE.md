@@ -33,10 +33,17 @@ MAC, изменённым сообщением и укороченным MAC.
 3.9.0. Проверка привязки Android/iOS в Sparkling прошла. Архив побайтно совпал
 с проверенным на устройствах `ec053dae`.
 
-Удалённый CI прошёл на предыдущем Crypto `21fe70d` с исправлением инструментов
-публикации. Ветка SHA-256/HMAC локальная. Для npm-релиза остаются финальные
-версия и changelog, GitHub Actions prepare и публикация через OIDC.
-[CI для 21fe70d](https://github.com/PopLocker714/lynx-crypto/actions/runs/46759879332).
+**Кандидат Crypto 1.1.0 подготовлен.** Коммит `f956667` с версией и changelog
+прошёл удалённый CI на feature-ветке и в `main`. Этап GitHub Actions prepare
+создал `package.tgz` с SHA-256
+`8f29ab5ee5756cc221fe12f8f69f85f1315bd0cb5404bc5f195c758fd596493c`.
+Манифест и архив проверены. Байты совпали с локальным кандидатом, который
+прошёл проверку нативной привязки Sparkling на Android и iOS. Отличия от
+предварительного архива `ec053dae` только в версии и документации.
+В npm пока `1.0.3`. Для публикации нужно закончить приёмку финального
+архива, включая обязательные прогоны на Android API 23 и iOS 12.0, и
+закоммитить `release/qa.json` с доказательствами для этого prepare.
+[Артефакт GitHub Actions](https://github.com/PopLocker714/lynx-crypto/actions/runs/46921392581/artifacts/15627013715).
 
 **Crypto прошёл физический QA на Android и iOS.** В `ebcbde7` добавлена кнопка
 `Run Crypto SHA-256 and HMAC checks`, закреплён тот же архив и добавлены
