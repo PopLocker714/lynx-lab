@@ -26,9 +26,16 @@ MAC, изменённым сообщением и укороченным MAC.
 [Вектор PKCE](https://www.rfc-editor.org/rfc/rfc7636.html#appendix-B) ·
 [Вектор HMAC](https://www.rfc-editor.org/rfc/rfc4231.html#section-4.2).
 
-Audit и удалённый CI прошли на предыдущем Crypto `21fe70d` с исправлением
-инструментов публикации. Ветка SHA-256/HMAC локальная. Её удалённый CI
-ещё впереди.
+**Локальный CI для Crypto `33b3b33` прошёл.** В чистом checkout на macOS
+прошли TypeScript, Biome, 63 теста API, 40 тестов выпуска, audit, dedupe и
+проверка архива. Android Debug/Release и Lint прошли с JDK 17. Objective-C
+скомпилирован и проверен анализатором Xcode 27.2 с настоящим заголовком Lynx
+3.9.0. Проверка привязки Android/iOS в Sparkling прошла. Архив побайтно совпал
+с проверенным на устройствах `ec053dae`.
+
+Удалённый CI прошёл на предыдущем Crypto `21fe70d` с исправлением инструментов
+публикации. Ветка SHA-256/HMAC локальная. Для npm-релиза остаются финальные
+версия и changelog, GitHub Actions prepare и публикация через OIDC.
 [CI для 21fe70d](https://github.com/PopLocker714/lynx-crypto/actions/runs/46759879332).
 
 **Crypto прошёл физический QA на Android и iOS.** В `ebcbde7` добавлена кнопка
