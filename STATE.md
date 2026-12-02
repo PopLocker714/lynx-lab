@@ -8,8 +8,8 @@ bun: 1.4.0
 # Состояние проекта
 
 Актуальный [порядок разработки и выпуска](README.md#порядок-работ) согласован
-2026-12-02. После текущих релизных проверок в приоритете SHA-256 и HMAC в Crypto,
-safe area и клавиатура для форм. Затем идут Deep Links, OAuth, вход через Google
+2026-12-02. После выпуска SHA-256 и HMAC в Crypto в приоритете safe area и
+клавиатура для форм. Затем идут Deep Links, OAuth, вход через Google
 и Apple, WebSocket и WebView. Stack/Tabs запланирован позже. Первые четыре
 пакета подаём в Awesome Lynx одной заявкой после их публикации в npm.
 
@@ -42,7 +42,7 @@ MAC, изменённым сообщением и укороченным MAC.
 предварительного архива `ec053dae` только в версии и документации.
 [Артефакт GitHub Actions](https://github.com/PopLocker714/lynx-crypto/actions/runs/46921392581/artifacts/15627013715).
 
-**Финальный архив Crypto 1.1.0 прошёл QA на Pixel 9 / Android 17 и
+**Архив Crypto 1.1.0 `8f29ab5e` прошёл QA на Pixel 9 / Android 17 и
 iPhone 11 / iOS 18.4.1.** В Debug и Release прошли SHA-256/HMAC (7/7),
 RNG/UUID и тесты ошибок с подменой моста. Android Release прошёл R8.
 Обе Release-сборки оставлены на телефонах.
@@ -52,8 +52,16 @@ RNG/UUID и тесты ошибок с подменой моста. Android Rele
 осталась открытой: Agent Device не смог получить снимок с помощью своей
 инструментации, а `pidof` этого образа вернул PID для несуществующего
 процесса. Эмулятор и установленный для проверки образ удалены.
-Среды iOS 12.0 нет. В npm пока `1.0.3`. Для публикации нужны результаты
-обязательных проверок минимумов и `release/qa.json` для этого prepare.
+Среды iOS 12.0 нет. Проверки работы на Android 6 и iOS 12 отложены.
+
+**Crypto 1.1.0 опубликован через Trusted Publishing.** В README на английском
+и русском указано, что проверка технических минимумов ещё предстоит. Из 64
+файлов опубликованного архива `59907c73` отличаются от проверенного только эти
+два README. npm показывает 1.1.0 как `latest`. Архив из реестра побайтно совпал
+с архивом CI, provenance и чистая установка проверены. Тег `v1.1.0` указывает
+на исходный коммит `5958cb0`.
+[Публикация](https://github.com/PopLocker714/lynx-crypto/actions/runs/46929220655) ·
+[Результаты QA](https://github.com/PopLocker714/lynx-crypto/blob/406ada8367b977ea4858b623957925c5ec941da7/release/evidence/crypto-1.1.0.json).
 
 **Crypto прошёл физический QA на Android и iOS.** В `ebcbde7` добавлена кнопка
 `Run Crypto SHA-256 and HMAC checks`, закреплён тот же архив и добавлены
@@ -429,7 +437,7 @@ Android-проверку пользователь разрешил 2026-11-16, �
 
 | Пакет | Состояние | Где |
 |---|---|---|
-| `@lynx-lab/crypto` | ✅ **1.0.3** | [npm](https://www.npmjs.com/package/@lynx-lab/crypto) · [repo](https://github.com/PopLocker714/lynx-crypto) |
+| `@lynx-lab/crypto` | ✅ **1.1.0** | [npm](https://www.npmjs.com/package/@lynx-lab/crypto) · [repo](https://github.com/PopLocker714/lynx-crypto) |
 | `@lynx-lab/app-lifecycle` | ✅ **1.0.0** | [npm](https://www.npmjs.com/package/@lynx-lab/app-lifecycle) · [repo](https://github.com/PopLocker714/lynx-app-lifecycle) |
 | `@lynx-lab/edge-to-edge` | 🔨 **Pixel 9 и iPhone 11 проверены 2026-11-16**; iOS style/hidden — no-op, пакет private | [packages/lynx-edge-to-edge](packages/lynx-edge-to-edge) · [repo (private)](https://github.com/PopLocker714/lynx-edge-to-edge) · [спека](docs/packages/lynx-edge-to-edge.md) |
 | остальные семь | 🗒 наброски | [docs/packages/](docs/packages/) |

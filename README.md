@@ -30,7 +30,7 @@ Sparkling и Lynx и изучаем готовые реализации, в то
 | `@lynx-lab/edge-to-edge` | 🔨 проверен на Sparkling, первый npm-релиз впереди | — | — | [docs/packages/lynx-edge-to-edge.md](docs/packages/lynx-edge-to-edge.md) |
 | `@lynx-lab/app-lifecycle` | ✅ **выпущен 1.0.0** | — | 0 | [npm](https://www.npmjs.com/package/@lynx-lab/app-lifecycle) · [репозиторий](https://github.com/PopLocker714/lynx-app-lifecycle) |
 | `lynx-browser-handoff` | 🗒 набросок | 1.5–2 нед | — | [docs/packages/lynx-browser-handoff.md](docs/packages/lynx-browser-handoff.md) |
-| `@lynx-lab/crypto` | ✅ **выпущен 1.0.3** | — | 0 | [npm](https://www.npmjs.com/package/@lynx-lab/crypto) · [репозиторий](https://github.com/PopLocker714/lynx-crypto) |
+| `@lynx-lab/crypto` | ✅ **выпущен 1.1.0** | — | 0 | [npm](https://www.npmjs.com/package/@lynx-lab/crypto) · [репозиторий](https://github.com/PopLocker714/lynx-crypto) |
 | `lynx-deeplinks` | 🗒 набросок | 2 нед | — | [docs/packages/lynx-deeplinks.md](docs/packages/lynx-deeplinks.md) |
 | `lynx-websocket` | 🗒 набросок | 3–4 нед | — | [docs/packages/lynx-websocket.md](docs/packages/lynx-websocket.md) |
 | `lynx-webview-plus` | 🗒 набросок | 3–4 нед | — | [docs/packages/lynx-webview-plus.md](docs/packages/lynx-webview-plus.md) |
