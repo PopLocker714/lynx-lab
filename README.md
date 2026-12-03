@@ -62,20 +62,18 @@ Sparkling и Lynx и изучаем готовые реализации, в то
 Приоритет задаёт порядок разработки. Каждый пакет можно выпустить, как только
 он проходит собственные проверки и выпуск согласован.
 
-1. **Закрыть текущие релизы.** Довести Crypto, App Lifecycle, Edge-to-edge и
-   Secure Store через текущий pipeline. Для Crypto, App Lifecycle и Edge-to-edge
-   требуется устранить блокеры аудита. Для Secure Store остаются сценарии
-   блокировки и перезагрузки, переустановки и восстановления из бэкапа, позднего
-   callback после уничтожения `LynxView`. Проверить npm Trusted Publishing и
-   указать подтверждённые версии ОС и хоста для каждого выпуска.
+1. **Закрыть текущие релизы.** Crypto 1.1.0, App Lifecycle 1.0.0 и
+   Edge-to-edge 0.1.0 доступны в npm. Ближайшая задача — подготовить первый
+   выпуск Secure Store. Остались сценарии блокировки и перезагрузки,
+   переустановки и восстановления из бэкапа, позднего callback после
+   уничтожения `LynxView`. Для выпуска указать подтверждённые версии ОС и
+   хоста и настроить npm Trusted Publishing.
    [Текущая проверка](STATE.md) · [Политика поддержки](docs/compatibility-policy.md).
-2. **Расширить Crypto и довести формы.** В Crypto добавить
-   `crypto.subtle.digest()` с SHA-256 и HMAC-SHA-256 через `importKey` для raw
-   ключа, `sign` и `verify`. SHA-256 разблокирует PKCE. В Edge-to-edge проверить
-   настоящие ReactLynx `<input>` и `<textarea>` на Sparkling. Добавить удобный
-   компонент-обёртку для safe area и компенсации клавиатуры поверх существующего API.
-   Проверить, что активное поле видно в том числе в прокручиваемой форме и что
-   отступы восстанавливаются после скрытия клавиатуры.
+2. **Crypto и формы — выполнено.** Crypto 1.1.0 поддерживает SHA-256 для PKCE и
+   HMAC-SHA-256. В Edge-to-edge 0.1.0 есть `SafeAreaView avoidKeyboard`.
+   Реальные ReactLynx `<input>` и `<textarea>`, прокрутку к активному полю и
+   возврат отступов после закрытия клавиатуры проверили в Sparkling-пробнике
+   на Android и iOS. Прокрутку к полю реализует сама форма.
    [Спека Crypto](docs/packages/lynx-crypto.md) ·
    [Спека Edge-to-edge](docs/packages/lynx-edge-to-edge.md) ·
    [Tamer Crypto](https://github.com/tamer4lynx/tamer4lynx/tree/main/packages/tamer-crypto) ·
@@ -125,6 +123,28 @@ Sparkling и Lynx и изучаем готовые реализации, в то
    Sparkling с сохранением состояния каждой вкладки и системным Back.
    [Навигация Sparkling](https://tiktok.github.io/sparkling/guide/multi-page-navigation.html) ·
    [Tamer Router](https://github.com/tamer4lynx/tamer-router).
+
+### Исследование локальной SQLite
+
+Локальная база нужна для первого запуска приложения и работы с данными
+офлайн. Первый кандидат — `@sigx/lynx-sqlite` 0.35.0. Архив содержит
+нативные реализации для Android и iOS. Пакет связывает их через
+`sigx prebuild` и зависит от пакетов SignalX. Подключение к Sparkling пока
+не подтверждено. `tamer-local-storage` предоставляет хранилище
+ключ–значение на SharedPreferences и UserDefaults. Встроенный Storage
+Sparkling тоже предоставляет операции с парами ключ–значение.
+[Архив SignalX](https://registry.npmjs.org/@sigx/lynx-sqlite/-/lynx-sqlite-0.35.0.tgz) ·
+[Исходники SignalX](https://github.com/signalxjs/lynx/tree/main/packages/lynx-sqlite) ·
+[Tamer Local Storage](https://github.com/tamer4lynx/tamer-local-storage) ·
+[Sparkling API](https://tiktok.github.io/sparkling/apis/index.html).
+
+В пробнике для Android и iOS проверить регистрацию моста, запросы с
+параметрами, откат транзакции при ошибке, миграцию схемы при обновлении
+приложения и сохранность записей после перезапуска. Отдельно проверить
+сценарий с готовым `.db` из ресурсов приложения: копирование при первом
+запуске и сохранность пользовательских данных после обновления. По результату
+выбрать готовый модуль, адаптер к Sparkling или свой мост.
+[Пример импорта базы в Expo SQLite](https://docs.expo.dev/versions/latest/sdk/sqlite/#import-an-existing-database).
 
 Разрешения, локальные и push-уведомления и OTA сохраняются в бэклоге.
 Разрешения поднимаются в очередь, когда их требует конкретная интеграция.

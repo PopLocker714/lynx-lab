@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-12-02
+last_updated: 2026-12-03
 lynx_version: 4.0.1 (Maven) / 4.0.0 (CocoaPods)
 sparkling: 2.0.1 (latest) / 2.1.0-rc.36 (rc)
 bun: 1.4.0
@@ -7,13 +7,33 @@ bun: 1.4.0
 
 # Состояние проекта
 
-Актуальный [порядок разработки и выпуска](README.md#порядок-работ) согласован
-2026-12-02. После выпуска SHA-256 и HMAC в Crypto в приоритете safe area и
-клавиатура для форм. Затем идут Deep Links, OAuth, вход через Google
-и Apple, WebSocket и WebView. Stack/Tabs запланирован позже. Первые четыре
-пакета подаём в Awesome Lynx одной заявкой после их публикации в npm.
+Crypto 1.1.0, App Lifecycle 1.0.0 и Edge-to-edge 0.1.0 доступны в npm.
+Ближайшая задача — подготовить Secure Store к первому выпуску. Затем идут
+Deep Links, OAuth, вход через Google и Apple, WebSocket и WebView. Stack/Tabs
+запланирован позже. Первые четыре пакета подаём в Awesome Lynx одной заявкой
+после их публикации в npm. В [дорожную карту](README.md#порядок-работ)
+добавлено [исследование локальной SQLite](README.md#исследование-локальной-sqlite)
+для запуска приложений.
 
 ## Очередь проверок
+
+**Edge-to-edge 0.1.0 опубликован через Trusted Publishing.** Release-пробник
+на Pixel 9 / Android 17 и iPhone 11 / iOS 18.4.1 подтвердил первый видимый
+кадр с корректными отступами и работу формы с клавиатурой. На iPhone
+пробник `914eb82` прокручивает форму к активному полю. После закрытия
+клавиатуры отступы восстанавливаются. Проверка Android 6 и iOS 12 отложена
+и это указано в README пакета.
+[Публикация](https://github.com/PopLocker714/lynx-edge-to-edge/actions/runs/47118740989/attempts/3) ·
+[Результаты QA](https://github.com/PopLocker714/lynx-edge-to-edge/blob/b9775b6/release/evidence/edge-to-edge-0.1.0.json).
+
+**Secure Store.** CI коммита `a79ae15` в `feat/secure-store` прошёл по
+TypeScript, контрактным тестам, аудиту, Android Debug/Release и проверкам
+Objective-C. Локально повторно прошли `bun run check` (66 тестов) и
+`bun audit`. Собран проверочный архив версии `0.0.0-development`, SHA-256
+`ed21e74acb6c14d694ccf4f04cd86fbb44672de68782f48bdcbee28cbceb690d`.
+Следующий шаг — прогнать открытые сценарии в отдельной тестовой установке
+на Android и iOS и подготовить первый выпуск.
+[CI](https://github.com/PopLocker714/lynx-secure-store/actions/runs/46745679525).
 
 2026-12-02 · В Crypto `33b3b33` добавлены SHA-256 и HMAC-SHA-256. Локальные
 проверки пакета прошли: 63 теста API, 40 тестов выпуска и audit без находок.
@@ -79,18 +99,10 @@ Android Release прошёл R8. В захваченных штатных лог
 
 **Когда доступны устройства**
 
-1. **Safe area и клавиатура.** В пробнике `9152eb5` зарегистрированы реальные
-   Lynx `input` и `textarea` через XElement 3.9.0. На Pixel 9 / Android 17
-   `SafeAreaView avoidKeyboard` обеспечил доступ к полю и кнопке отправки
-   в портретной и альбомной ориентации. На симуляторе iPhone 18 Pro / iOS 27
-   кнопка осталась над клавиатурой, а сфокусированный `textarea` оказался
-   за пределами видимой области прокрутки. После закрытия клавиатуры отступ
-   восстановился. Следующий шаг — прокрутка к активному полю и повторная
-   проверка переключения фокуса и поворота на iOS.
-2. **Secure Store.** Проверить чтение после блокировки и после перезагрузки
-   до и после первого разблокирования, переустановку и backup/restore по
-   правилам платформы. Отдельно проверить поздний callback после уничтожения
-   `LynxView`.
+**Secure Store.** Проверить чтение после блокировки и после перезагрузки
+до и после первого разблокирования, переустановку и backup/restore по
+правилам платформы. Отдельно проверить поздний callback после уничтожения
+`LynxView`.
 
 Для каждого прогона записать версию ОС, host, режим сборки, SHA-256 архива и
 результат сценария. Android API 23 и iOS 12.0 остаются заявленными минимумами
@@ -444,16 +456,16 @@ Android-проверку пользователь разрешил 2026-11-16, �
 ## Коротко
 
 Пишем недостающие нативные пакеты для **Lynx** под скоупом `@lynx-lab`.
-Два выпущены; edge-to-edge и secure-store проверены на физических Android и iPhone,
-но ещё не опубликованы; границы проверки и оставшиеся сценарии приведены выше.
+Три пакета выпущены. Secure Store проверен на физических Android и iPhone,
+расширенные сценарии хранения ждут проверки перед первым выпуском.
 
 | Пакет | Состояние | Где |
 |---|---|---|
 | `@lynx-lab/crypto` | ✅ **1.1.0** | [npm](https://www.npmjs.com/package/@lynx-lab/crypto) · [repo](https://github.com/PopLocker714/lynx-crypto) |
 | `@lynx-lab/app-lifecycle` | ✅ **1.0.0** | [npm](https://www.npmjs.com/package/@lynx-lab/app-lifecycle) · [repo](https://github.com/PopLocker714/lynx-app-lifecycle) |
-| `@lynx-lab/edge-to-edge` | 🔨 **Pixel 9 и iPhone 11 проверены 2026-11-16**; iOS style/hidden — no-op, пакет private | [packages/lynx-edge-to-edge](packages/lynx-edge-to-edge) · [repo (private)](https://github.com/PopLocker714/lynx-edge-to-edge) · [спека](docs/packages/lynx-edge-to-edge.md) |
-| остальные семь | 🗒 наброски | [docs/packages/](docs/packages/) |
-| `@lynx-lab/secure-store` | 🔨 **Pixel 9 и iPhone 11 проверены 2026-11-16**; дополнительные recovery/lifecycle сценарии впереди, пакет private | [спека](docs/packages/lynx-secure-store.md) · [исследование](docs/secure-store-research.md) |
+| `@lynx-lab/edge-to-edge` | ✅ **0.1.0** | [npm](https://www.npmjs.com/package/@lynx-lab/edge-to-edge) · [repo](https://github.com/PopLocker714/lynx-edge-to-edge) |
+| `@lynx-lab/secure-store` | 🔨 Проверен на Pixel 9 и iPhone 11, первый выпуск в подготовке | [repo](https://github.com/PopLocker714/lynx-secure-store) · [спека](docs/packages/lynx-secure-store.md) |
+| Локальная SQLite | Исследование совместимости со Sparkling в плане | [дорожная карта](README.md#исследование-локальной-sqlite) |
 
 2026-11-09: secure-store исследован и написан по запросу Ильи. В плане 11 библиотек:
 две выпущены, edge-to-edge и secure-store требуют проверок, семь не реализованы.
