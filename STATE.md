@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-12-03
+last_updated: 2026-12-09
 lynx_version: 4.0.1 (Maven) / 4.0.0 (CocoaPods)
 sparkling: 2.0.1 (latest) / 2.1.0-rc.36 (rc)
 bun: 1.4.0
@@ -7,9 +7,8 @@ bun: 1.4.0
 
 # Состояние проекта
 
-Crypto 1.1.0, App Lifecycle 1.0.0 и Edge-to-edge 0.1.0 доступны в npm.
-Для Secure Store собран и проверен локальный кандидат 0.1.0. После подготовки
-кандидата остаётся отдельный этап публикации. Затем идут
+Crypto 1.1.0, App Lifecycle 1.0.0, Edge-to-edge 0.1.0 и Secure Store 0.1.0
+доступны в npm. Следующие пакеты в плане —
 Deep Links, OAuth, вход через Google и Apple, WebSocket и WebView. Stack/Tabs
 запланирован позже. Первые четыре пакета подаём в Awesome Lynx одной заявкой
 после их публикации в npm. В [дорожную карту](README.md#порядок-работ)
@@ -56,14 +55,15 @@ Debug XCTest с тем же архивом. Готовый ответ перед
 не сообщил о доставке в течение секунды после получения контроля.
 [CI](https://github.com/PopLocker714/lynx-secure-store/actions/runs/46745679525).
 
-**Secure Store 0.1.0 подготовлен локально.** Ветка `release/secure-store-0.1.0`,
-коммит `08dcbd2b8da7a630192ed3af88f412e2e758829e`. Два прогона упаковки дали
-SHA-256 `7fed138aeeedafb21fc21bea0a393478f38b1ad3d9466f0165835796ca5a5253`.
-В архиве 29 файлов. JavaScript, типы, нативные исходники и автопривязка побайтово
-совпадают с проверенным на устройствах `ed21e74a`. Проверки пакета (66 тестов),
-аудит, чистая установка и версия podspec прошли. Ручной workflow `prepare` добавлен
-в локальную ветку. GitHub Actions для этого кандидата ещё не запускался. В архиве
-сохранён `private: true`, публикация в npm и настройка Trusted Publishing впереди.
+**Secure Store 0.1.0 опубликован через Trusted Publishing.** npm отдаёт `0.1.0`
+как `latest`. Архив из реестра побайтово совпал с архивом `prepare`, SHA-256
+`fc17616f636bd63f9ee9684a0e48869eafe99a2a0103cdb416c88af071dc8d33`.
+В архиве 29 файлов. JavaScript, типы, нативные исходники и автопривязка совпали
+с архивом `ed21e74a`, проверенным на устройствах. Прошли 106 тестов, аудит,
+чистая установка из npm и проверка подписи Sigstore. Тег `v0.1.0` указывает
+на исходный коммит `3ffcb64`. Отложенные проверки перечислены в матрице совместимости.
+[Публикация](https://github.com/PopLocker714/lynx-secure-store/actions/runs/48190741578/attempts/2) ·
+[Результаты QA](https://github.com/PopLocker714/lynx-secure-store/blob/07d1158/release/evidence/secure-store-0.1.0.json).
 
 2026-12-02 · В Crypto `33b3b33` добавлены SHA-256 и HMAC-SHA-256. Локальные
 проверки пакета прошли: 63 теста API, 40 тестов выпуска и audit без находок.
