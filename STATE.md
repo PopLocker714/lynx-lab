@@ -494,7 +494,7 @@ Android-проверку пользователь разрешил 2026-11-16, �
 | `@lynx-lab/crypto` | ✅ **1.1.0** | [npm](https://www.npmjs.com/package/@lynx-lab/crypto) · [repo](https://github.com/PopLocker714/lynx-crypto) |
 | `@lynx-lab/app-lifecycle` | ✅ **1.0.0** | [npm](https://www.npmjs.com/package/@lynx-lab/app-lifecycle) · [repo](https://github.com/PopLocker714/lynx-app-lifecycle) |
 | `@lynx-lab/edge-to-edge` | ✅ **0.1.0** | [npm](https://www.npmjs.com/package/@lynx-lab/edge-to-edge) · [repo](https://github.com/PopLocker714/lynx-edge-to-edge) |
-| `@lynx-lab/secure-store` | 🔨 Проверен на Pixel 9 и iPhone 11, первый выпуск в подготовке | [repo](https://github.com/PopLocker714/lynx-secure-store) · [спека](docs/packages/lynx-secure-store.md) |
+| `@lynx-lab/secure-store` | ✅ **0.1.0** | [npm](https://www.npmjs.com/package/@lynx-lab/secure-store) · [repo](https://github.com/PopLocker714/lynx-secure-store) |
 | Локальная SQLite | Исследование совместимости со Sparkling в плане | [дорожная карта](README.md#исследование-локальной-sqlite) |
 
 2026-11-09: secure-store исследован и написан по запросу Ильи. В плане 11 библиотек:

@@ -23,7 +23,7 @@ Sparkling и Lynx и изучаем готовые реализации, в то
 
 | Пакет | Статус | Оценка | Дефектов открыто | Спека |
 |---|---|---|---|---|
-| `@lynx-lab/secure-store` | 🔨 проверен на Sparkling, первый npm-релиз впереди | не оценено | — | [спека](docs/packages/lynx-secure-store.md) · [исследование](docs/secure-store-research.md) |
+| `@lynx-lab/secure-store` | ✅ **выпущен 0.1.0** | — | — | [npm](https://www.npmjs.com/package/@lynx-lab/secure-store) · [спека](docs/packages/lynx-secure-store.md) |
 | `lynx-permissions` | 📋 спека готова | 4.5–6 нед | 9 | [docs/packages/lynx-permissions.md](docs/packages/lynx-permissions.md) |
 | `lynx-notify` (локальные) | 📋 спека готова | 8–9 нед | 10 | [docs/packages/lynx-notify.md](docs/packages/lynx-notify.md) |
 | `lynx-notify` (провайдеры) | 📋 спека готова | +7 нед | — | там же |
